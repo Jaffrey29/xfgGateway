@@ -7,7 +7,7 @@
 #
 # 主机: 127.0.0.1 (MySQL 8.0.42)
 # 数据库: ai_mcp_gateway
-# 生成时间: 2026-01-23 00:22:23 +0000
+# 生成时间: 2026-01-31 04:18:32 +0000
 # ************************************************************
 
 
@@ -120,9 +120,7 @@ VALUES
 	(2,'gateway_001',1,'request','xxxRequest01','city','xxxRequest01.city','string','城市名称,如果是中文汉字请先转换为汉语拼音,例如北京:beijing',1,'city','body',1,'2026-01-02 13:10:19','2026-01-21 08:51:33'),
 	(3,'gateway_001',1,'request','xxxRequest01','company','xxxRequest01.company','object','公司信息,如果是中文汉字请先转换为汉语拼音,例如北京:jd/alibaba',1,NULL,'body',2,'2026-01-02 13:10:19','2026-01-21 08:51:34'),
 	(4,'gateway_001',1,'request','xxxRequest01.company','name','xxxRequest01.company.name','string','公司名称',1,'company.name','body',1,'2026-01-02 13:10:19','2026-01-21 08:51:35'),
-	(5,'gateway_001',1,'request','xxxRequest01.company','type','xxxRequest01.company.type','string','公司类型',1,'company.type','body',2,'2026-01-02 13:10:19','2026-01-21 08:51:35'),
-	(6,'gateway_001',1,'request',NULL,'xxxRequest02','xxxRequest02','object',NULL,1,NULL,'body',2,'2026-01-02 13:10:19','2026-01-21 08:51:36'),
-	(7,'gateway_001',1,'request','xxxRequest02','employeeCount','xxxRequest02.employeeCount','string','雇员姓名',1,'employeeCount','body',1,'2026-01-02 13:10:19','2026-01-21 08:51:37');
+	(5,'gateway_001',1,'request','xxxRequest01.company','type','xxxRequest01.company.type','string','公司类型',1,'company.type','body',2,'2026-01-02 13:10:19','2026-01-21 08:51:35');
 
 /*!40000 ALTER TABLE `mcp_protocol_mapping` ENABLE KEYS */;
 UNLOCK TABLES;
@@ -160,7 +158,8 @@ LOCK TABLES `mcp_protocol_registry` WRITE;
 
 INSERT INTO `mcp_protocol_registry` (`id`, `gateway_id`, `tool_id`, `tool_name`, `tool_type`, `tool_description`, `tool_version`, `http_url`, `http_method`, `http_headers`, `timeout`, `retry_times`, `status`, `create_time`, `update_time`)
 VALUES
-	(1,'gateway_001',1,'JavaSDKMCPClient_getCompanyEmployee','function','获取公司雇员信息','1.0.0','http://localhost:8701/api/v1/mcp/get_company_employee','POST','{\"Content-Type\": \"application/json\"}',30000,0,1,'2026-01-02 13:10:19','2026-01-15 08:48:12');
+	(1,'gateway_001',1,'JavaSDKMCPClient_getCompanyEmployee','function','获取公司雇员信息','1.0.0','http://localhost:8701/api/v1/mcp/get_company_employee','post','{\"Content-Type\": \"application/json\"}',30000,0,1,'2026-01-02 13:10:19','2026-01-30 23:07:38'),
+	(3,'gateway_002',1,'JavaSDKMCPClient_getCompanyEmployee','function','获取公司雇员信息','1.0.0','http://localhost:8701/api/v1/mcp/query-by-id','get','{\"Content-Type\": \"application/json\"}',30000,0,1,'2026-01-02 13:10:19','2026-01-30 23:07:35');
 
 /*!40000 ALTER TABLE `mcp_protocol_registry` ENABLE KEYS */;
 UNLOCK TABLES;
