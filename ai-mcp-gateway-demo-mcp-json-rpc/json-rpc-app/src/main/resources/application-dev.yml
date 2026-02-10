@@ -1,0 +1,18 @@
+server:
+  port: 8777
+
+# ai 配置
+spring:
+  ai:
+    openai:
+      base-url: https://apis.itedus.cn
+      api-key: sk-dgLKpeuUTzXRxiou6026611a60D2456f88Ae0c86B81eBd65
+      chat:
+        options:
+          model: gpt-4.1-mini
+
+# 日志
+logging:
+  level:
+    root: info
+  config: classpath:logback-spring.xml

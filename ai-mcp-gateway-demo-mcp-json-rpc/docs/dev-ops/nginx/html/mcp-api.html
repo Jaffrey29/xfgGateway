@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MCP API 测试工具（AI MCP Gateway） By 小傅哥 - bugstack.cn</title>
+    <link rel="stylesheet" href="css/mcp-api.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🚀 AI MCP API 测试工具</h1>
+            <p>Model Context Protocol 服务器接口测试平台</p>
+        </div>
+
+        <div class="main-content">
+            <!-- SSE 连接部分 -->
+            <div class="section">
+                <h2>📡 SSE 连接管理</h2>
+                
+                <div id="connectionStatus" class="status disconnected">
+                    状态：未连接
+                </div>
+
+                <div class="form-group">
+                    <label for="serverUrl">服务器地址:</label>
+                    <input type="text" id="serverUrl" value="http://localhost:8777" placeholder="http://localhost:8777">
+                </div>
+
+                <div class="form-group">
+                    <label for="sessionId">会话ID (可选):</label>
+                    <input type="text" id="sessionId" placeholder="留空自动生成">
+                </div>
+
+                <div class="quick-actions">
+                    <button class="btn" id="connectBtn" onclick="connectSSE()">🔗 建立连接</button>
+                    <button class="btn btn-danger" id="disconnectBtn" onclick="disconnectSSE()" disabled>❌ 断开连接</button>
+                    <button class="btn" onclick="testServerConnectivity()" style="background: linear-gradient(135deg, #17a2b8 0%, #138496 100%);">🔍 测试连通性</button>
+                    <button class="btn btn-success" onclick="clearLog()">🧹 清空日志</button>
+                </div>
+
+                <div class="form-group">
+                    <label>CORS 解决方案:</label>
+                    <div style="background: #fff3cd; padding: 10px; border-radius: 5px; font-size: 12px; border: 1px solid #ffeaa7;">
+                        <strong>如果遇到CORS错误，请尝试以下解决方案：</strong><br>
+                        1. 直接在浏览器中打开此HTML文件（file://协议）<br>
+                        2. 确保MCP服务器配置了CORS策略<br>
+                        3. 使用Chrome时添加启动参数：--disable-web-security --user-data-dir<br>
+                        4. 或者将此文件部署到与MCP服务器相同的域名下
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>当前会话信息:</label>
+                    <div id="sessionInfo" style="background: #e9ecef; padding: 10px; border-radius: 5px; font-family: monospace; font-size: 12px;">
+                        未连接
+                    </div>
+                </div>
+            </div>
+
+            <!-- 消息发送部分 -->
+            <div class="section">
+                <h2>📨 消息发送</h2>
+
+                <div class="method-buttons">
+                    <button class="method-btn" onclick="sendInitialize()">初始化</button>
+                    <button class="method-btn" onclick="sendToolsList()">工具列表</button>
+                    <button class="method-btn" onclick="sendResourcesList()">资源列表</button>
+                    <button class="method-btn" onclick="sendToolCall()">工具调用</button>
+                </div>
+
+                <div class="form-group">
+                    <label for="messageMethod">方法名:</label>
+                    <select id="messageMethod">
+                        <option value="initialize">initialize</option>
+                        <option value="tools/list">tools/list</option>
+                        <option value="tools/call">tools/call</option>
+                        <option value="resources/list">resources/list</option>
+                        <option value="custom">自定义</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="customMethod">自定义方法名:</label>
+                    <input type="text" id="customMethod" placeholder="输入自定义方法名" disabled>
+                </div>
+
+                <div class="form-group">
+                    <label for="messageParams">参数 (JSON格式):</label>
+                    <textarea id="messageParams" placeholder='{"key": "value"}'>{}</textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="messageId">消息ID:</label>
+                    <input type="text" id="messageId" placeholder="自动生成" value="">
+                </div>
+
+                <button class="btn" id="sendBtn" onclick="sendMessage()" disabled>📤 发送消息</button>
+            </div>
+        </div>
+
+        <!-- 日志显示部分 -->
+        <div class="log-container">
+            <h2>📋 实时日志</h2>
+            <div id="log" class="log">
+                <div class="log-entry info">
+                    <span class="timestamp">[${new Date().toLocaleTimeString()}]</span> 
+                    欢迎使用 MCP API 测试工具！请先建立 SSE 连接。
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/mcp-api.js"></script>
+</body>
+</html>
